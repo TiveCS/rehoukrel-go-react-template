@@ -9,7 +9,7 @@ import (
 
 type Enviroment struct {
 	Port        string `env:"PORT" default:"8080"`
-	DatabaseURL string `env:"DATABASE_URL,required"`
+	DatabaseURL string `env:"DATABASE_URL, required"`
 }
 
 func LoadEnv() (*Enviroment, error) {
