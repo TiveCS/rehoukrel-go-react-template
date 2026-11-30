@@ -1,0 +1,16 @@
+{
+  "name": "rehoukrel-go-react-template",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "go:run": "cd ./backend && go run main.go",
+    "go:build": "go build ./backend",
+    "gorm:generate": "cd backend && gorm gen -i ./entities -o ./gen/database",
+    "buf:generate": "buf generate",
+    "generate": "bun run buf:generate && bun run gorm:generate",
+    "typecheck": "bun check",
+    "compose:up": "podman compose down && podman compose up -d"
+  },
+  "devDependencies": {}
+}

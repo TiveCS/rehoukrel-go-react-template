@@ -11,12 +11,12 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file auth/v1/auth_service.proto.
  */
 export const file_auth_v1_auth_service: GenFile = /*@__PURE__*/
-  fileDesc("ChphdXRoL3YxL2F1dGhfc2VydmljZS5wcm90bxIHYXV0aC52MSJhCgxMb2dpblJlcXVlc3QSKQoFZW1haWwYASABKAlCGrpIF3IVkgIQam9obkBleGFtcGxlLmNvbWABEiYKCHBhc3N3b3JkGAIgASgJQhS6SBFyDxAIGCCSAghwYXNzd29yZCItCg1Mb2dpblJlc3BvbnNlEhwKDGFjY2Vzc190b2tlbhgBIAEoCUIGukgDyAEBMkUKC0F1dGhTZXJ2aWNlEjYKBUxvZ2luEhUuYXV0aC52MS5Mb2dpblJlcXVlc3QaFi5hdXRoLnYxLkxvZ2luUmVzcG9uc2VChgEKC2NvbS5hdXRoLnYxQhBBdXRoU2VydmljZVByb3RvUAFaKHRpdmVjcy5teS5pZC90ZW1wbGF0ZS9nZW4vYXV0aC92MTthdXRodjGiAgNBWFiqAgdBdXRoLlYxygIHQXV0aFxWMeICE0F1dGhcVjFcR1BCTWV0YWRhdGHqAghBdXRoOjpWMWIGcHJvdG8z", [file_buf_validate_validate]);
+  fileDesc("ChphdXRoL3YxL2F1dGhfc2VydmljZS5wcm90bxIHYXV0aC52MSJsChdDcmVkZW50aWFsU2lnbkluUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkIpEBChdDcmVkZW50aWFsU2lnblVwUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkEiMKBG5hbWUYAyABKAlCFbpIEnIQEAEY/wGSAghKb2huIERvZSI4ChhDcmVkZW50aWFsU2lnbkluUmVzcG9uc2USHAoMYWNjZXNzX3Rva2VuGAEgASgJQga6SAPIAQEiOAoYQ3JlZGVudGlhbFNpZ25VcFJlc3BvbnNlEhwKDGFjY2Vzc190b2tlbhgBIAEoCUIGukgDyAEBMr8BCgtBdXRoU2VydmljZRJXChBDcmVkZW50aWFsU2lnbkluEiAuYXV0aC52MS5DcmVkZW50aWFsU2lnbkluUmVxdWVzdBohLmF1dGgudjEuQ3JlZGVudGlhbFNpZ25JblJlc3BvbnNlElcKEENyZWRlbnRpYWxTaWduVXASIC5hdXRoLnYxLkNyZWRlbnRpYWxTaWduVXBSZXF1ZXN0GiEuYXV0aC52MS5DcmVkZW50aWFsU2lnblVwUmVzcG9uc2VChgEKC2NvbS5hdXRoLnYxQhBBdXRoU2VydmljZVByb3RvUAFaKHRpdmVjcy5teS5pZC90ZW1wbGF0ZS9nZW4vYXV0aC92MTthdXRodjGiAgNBWFiqAgdBdXRoLlYxygIHQXV0aFxWMeICE0F1dGhcVjFcR1BCTWV0YWRhdGHqAghBdXRoOjpWMWIGcHJvdG8z", [file_buf_validate_validate]);
 
 /**
- * @generated from message auth.v1.LoginRequest
+ * @generated from message auth.v1.CredentialSignInRequest
  */
-export type LoginRequest = Message<"auth.v1.LoginRequest"> & {
+export type CredentialSignInRequest = Message<"auth.v1.CredentialSignInRequest"> & {
   /**
    * @generated from field: string email = 1;
    */
@@ -29,16 +29,43 @@ export type LoginRequest = Message<"auth.v1.LoginRequest"> & {
 };
 
 /**
- * Describes the message auth.v1.LoginRequest.
- * Use `create(LoginRequestSchema)` to create a new message.
+ * Describes the message auth.v1.CredentialSignInRequest.
+ * Use `create(CredentialSignInRequestSchema)` to create a new message.
  */
-export const LoginRequestSchema: GenMessage<LoginRequest> = /*@__PURE__*/
+export const CredentialSignInRequestSchema: GenMessage<CredentialSignInRequest> = /*@__PURE__*/
   messageDesc(file_auth_v1_auth_service, 0);
 
 /**
- * @generated from message auth.v1.LoginResponse
+ * @generated from message auth.v1.CredentialSignUpRequest
  */
-export type LoginResponse = Message<"auth.v1.LoginResponse"> & {
+export type CredentialSignUpRequest = Message<"auth.v1.CredentialSignUpRequest"> & {
+  /**
+   * @generated from field: string email = 1;
+   */
+  email: string;
+
+  /**
+   * @generated from field: string password = 2;
+   */
+  password: string;
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message auth.v1.CredentialSignUpRequest.
+ * Use `create(CredentialSignUpRequestSchema)` to create a new message.
+ */
+export const CredentialSignUpRequestSchema: GenMessage<CredentialSignUpRequest> = /*@__PURE__*/
+  messageDesc(file_auth_v1_auth_service, 1);
+
+/**
+ * @generated from message auth.v1.CredentialSignInResponse
+ */
+export type CredentialSignInResponse = Message<"auth.v1.CredentialSignInResponse"> & {
   /**
    * @generated from field: string access_token = 1;
    */
@@ -46,23 +73,48 @@ export type LoginResponse = Message<"auth.v1.LoginResponse"> & {
 };
 
 /**
- * Describes the message auth.v1.LoginResponse.
- * Use `create(LoginResponseSchema)` to create a new message.
+ * Describes the message auth.v1.CredentialSignInResponse.
+ * Use `create(CredentialSignInResponseSchema)` to create a new message.
  */
-export const LoginResponseSchema: GenMessage<LoginResponse> = /*@__PURE__*/
-  messageDesc(file_auth_v1_auth_service, 1);
+export const CredentialSignInResponseSchema: GenMessage<CredentialSignInResponse> = /*@__PURE__*/
+  messageDesc(file_auth_v1_auth_service, 2);
+
+/**
+ * @generated from message auth.v1.CredentialSignUpResponse
+ */
+export type CredentialSignUpResponse = Message<"auth.v1.CredentialSignUpResponse"> & {
+  /**
+   * @generated from field: string access_token = 1;
+   */
+  accessToken: string;
+};
+
+/**
+ * Describes the message auth.v1.CredentialSignUpResponse.
+ * Use `create(CredentialSignUpResponseSchema)` to create a new message.
+ */
+export const CredentialSignUpResponseSchema: GenMessage<CredentialSignUpResponse> = /*@__PURE__*/
+  messageDesc(file_auth_v1_auth_service, 3);
 
 /**
  * @generated from service auth.v1.AuthService
  */
 export const AuthService: GenService<{
   /**
-   * @generated from rpc auth.v1.AuthService.Login
+   * @generated from rpc auth.v1.AuthService.CredentialSignIn
    */
-  login: {
+  credentialSignIn: {
     methodKind: "unary";
-    input: typeof LoginRequestSchema;
-    output: typeof LoginResponseSchema;
+    input: typeof CredentialSignInRequestSchema;
+    output: typeof CredentialSignInResponseSchema;
+  },
+  /**
+   * @generated from rpc auth.v1.AuthService.CredentialSignUp
+   */
+  credentialSignUp: {
+    methodKind: "unary";
+    input: typeof CredentialSignUpRequestSchema;
+    output: typeof CredentialSignUpResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_auth_v1_auth_service, 0);

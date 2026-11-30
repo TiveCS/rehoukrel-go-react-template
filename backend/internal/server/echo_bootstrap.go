@@ -8,15 +8,16 @@ import (
 	openapidocs "github.com/kohkimakimoto/echo-openapidocs/v5"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
+	"gorm.io/gorm"
 )
 
-func BootstrapEcho(env *Enviroment, openAPISpec string) (*echo.Echo, error) {
+func BootstrapEcho(env *Enviroment, openAPISpec string, db *gorm.DB) (*echo.Echo, error) {
 	e := echo.New()
 
 	e.Use(middleware.RequestLogger())
 	e.Use(middleware.Recover())
 
-	BoostrapConnectRPC(e)
+	BoostrapConnectRPC(e, db)
 
 	openapidocs.ScalarDocuments(e, "/docs", openapidocs.ScalarConfig{
 		Spec: openAPISpec,

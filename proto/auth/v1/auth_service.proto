@@ -4,22 +4,44 @@ package auth.v1;
 
 import "buf/validate/validate.proto";
 
-message LoginRequest {
-    string email = 1 [(buf.validate.field).string = {
-        example: "john@example.com",
-        email: true,
-    }];
-    string password = 2 [(buf.validate.field).string = {
-        min_len: 8,
-        max_len: 32,
-        example: "password"
-    }];
+message CredentialSignInRequest {
+  string email = 1 [(buf.validate.field).string = {
+    example: "john@example.com"
+    email: true
+  }];
+  string password = 2 [(buf.validate.field).string = {
+    min_len: 8
+    max_len: 32
+    example: "password"
+  }];
 }
 
-message LoginResponse {
-    string access_token = 1 [(buf.validate.field).required = true];
+message CredentialSignUpRequest {
+  string email = 1 [(buf.validate.field).string = {
+    email: true
+    example: "john@example.com"
+  }];
+  string password = 2 [(buf.validate.field).string = {
+    min_len: 8
+    max_len: 32
+    example: "password"
+  }];
+  string name = 3 [(buf.validate.field).string = {
+    example: "John Doe"
+    min_len: 1
+    max_len: 255
+  }];
+}
+
+message CredentialSignInResponse {
+  string access_token = 1 [(buf.validate.field).required = true];
+}
+
+message CredentialSignUpResponse {
+  string access_token = 1 [(buf.validate.field).required = true];
 }
 
 service AuthService {
-    rpc Login(LoginRequest) returns (LoginResponse);
+  rpc CredentialSignIn(CredentialSignInRequest) returns (CredentialSignInResponse);
+  rpc CredentialSignUp(CredentialSignUpRequest) returns (CredentialSignUpResponse);
 }

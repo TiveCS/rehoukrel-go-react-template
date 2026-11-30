@@ -24,23 +24,35 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
-	// AuthServiceLoginProcedure is the procedure name of the AuthService's Login RPC.
-	AuthServiceLoginProcedure = "/auth.v1.AuthService/Login"
+	// AuthServiceCredentialSignInProcedure is the procedure name of the AuthService's CredentialSignIn
+	// RPC.
+	AuthServiceCredentialSignInProcedure = "/auth.v1.AuthService/CredentialSignIn"
+	// AuthServiceCredentialSignUpProcedure is the procedure name of the AuthService's CredentialSignUp
+	// RPC.
+	AuthServiceCredentialSignUpProcedure = "/auth.v1.AuthService/CredentialSignUp"
 )
 
 var (
-	authServiceLoginSpec = sync.OnceValue(func() connect.Spec {
+	authServiceCredentialSignInSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
-			Schema:     v1.File_auth_v1_auth_service_proto.Services().ByName("AuthService").Methods().ByName("Login"),
-			Procedure:  AuthServiceLoginProcedure,
+			Schema:     v1.File_auth_v1_auth_service_proto.Services().ByName("AuthService").Methods().ByName("CredentialSignIn"),
+			Procedure:  AuthServiceCredentialSignInProcedure,
+		}
+	})
+	authServiceCredentialSignUpSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_auth_v1_auth_service_proto.Services().ByName("AuthService").Methods().ByName("CredentialSignUp"),
+			Procedure:  AuthServiceCredentialSignUpProcedure,
 		}
 	})
 )
 
 // AuthServiceClient is a client for the auth.v1.AuthService service.
 type AuthServiceClient interface {
-	Login(context.Context, *v1.LoginRequest) (*v1.LoginResponse, error)
+	CredentialSignIn(context.Context, *v1.CredentialSignInRequest) (*v1.CredentialSignInResponse, error)
+	CredentialSignUp(context.Context, *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error)
 }
 
 // NewAuthServiceClient constructs a client for the auth.v1.AuthService service. Multiple service
@@ -51,31 +63,45 @@ func NewAuthServiceClient(client *connect.Client) AuthServiceClient {
 
 // AuthServiceHandler is an implementation of the auth.v1.AuthService service.
 type AuthServiceHandler interface {
-	Login(context.Context, *v1.LoginRequest) (*v1.LoginResponse, error)
+	CredentialSignIn(context.Context, *v1.CredentialSignInRequest) (*v1.CredentialSignInResponse, error)
+	CredentialSignUp(context.Context, *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error)
 }
 
 // RegisterAuthServiceHandler registers svc as the auth.v1.AuthService implementation on server.
 func RegisterAuthServiceHandler(server *connect.Server, svc AuthServiceHandler) {
 	adapter := authServiceHandler{svc: svc}
 	server.Register(
-		connect.Method{Spec: authServiceLoginSpec(), Handler: adapter.login},
+		connect.Method{Spec: authServiceCredentialSignInSpec(), Handler: adapter.credentialSignIn},
+		connect.Method{Spec: authServiceCredentialSignUpSpec(), Handler: adapter.credentialSignUp},
 	)
 }
 
 // UnimplementedAuthServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedAuthServiceHandler struct{}
 
-func (UnimplementedAuthServiceHandler) Login(context.Context, *v1.LoginRequest) (*v1.LoginResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "auth.v1.AuthService.Login is not implemented")
+func (UnimplementedAuthServiceHandler) CredentialSignIn(context.Context, *v1.CredentialSignInRequest) (*v1.CredentialSignInResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "auth.v1.AuthService.CredentialSignIn is not implemented")
+}
+
+func (UnimplementedAuthServiceHandler) CredentialSignUp(context.Context, *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "auth.v1.AuthService.CredentialSignUp is not implemented")
 }
 
 type authServiceClient struct {
 	client *connect.Client
 }
 
-func (c *authServiceClient) Login(ctx context.Context, req *v1.LoginRequest) (*v1.LoginResponse, error) {
-	var res v1.LoginResponse
-	if err := c.client.CallUnary(ctx, authServiceLoginSpec(), req, &res); err != nil {
+func (c *authServiceClient) CredentialSignIn(ctx context.Context, req *v1.CredentialSignInRequest) (*v1.CredentialSignInResponse, error) {
+	var res v1.CredentialSignInResponse
+	if err := c.client.CallUnary(ctx, authServiceCredentialSignInSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *authServiceClient) CredentialSignUp(ctx context.Context, req *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error) {
+	var res v1.CredentialSignUpResponse
+	if err := c.client.CallUnary(ctx, authServiceCredentialSignUpSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -83,12 +109,24 @@ func (c *authServiceClient) Login(ctx context.Context, req *v1.LoginRequest) (*v
 
 type authServiceHandler struct{ svc AuthServiceHandler }
 
-func (h authServiceHandler) login(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v1.LoginRequest
+func (h authServiceHandler) credentialSignIn(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CredentialSignInRequest
 	if err := stream.Receive(&req); err != nil {
 		return err
 	}
-	res, err := h.svc.Login(ctx, &req)
+	res, err := h.svc.CredentialSignIn(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h authServiceHandler) credentialSignUp(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CredentialSignUpRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CredentialSignUp(ctx, &req)
 	if err != nil {
 		return err
 	}

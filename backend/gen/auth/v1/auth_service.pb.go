@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type LoginRequest struct {
+type CredentialSignInRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
 	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
@@ -30,20 +30,20 @@ type LoginRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *LoginRequest) Reset() {
-	*x = LoginRequest{}
+func (x *CredentialSignInRequest) Reset() {
+	*x = CredentialSignInRequest{}
 	mi := &file_auth_v1_auth_service_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *LoginRequest) String() string {
+func (x *CredentialSignInRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LoginRequest) ProtoMessage() {}
+func (*CredentialSignInRequest) ProtoMessage() {}
 
-func (x *LoginRequest) ProtoReflect() protoreflect.Message {
+func (x *CredentialSignInRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_auth_v1_auth_service_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -55,46 +55,48 @@ func (x *LoginRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
-func (*LoginRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CredentialSignInRequest.ProtoReflect.Descriptor instead.
+func (*CredentialSignInRequest) Descriptor() ([]byte, []int) {
 	return file_auth_v1_auth_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *LoginRequest) GetEmail() string {
+func (x *CredentialSignInRequest) GetEmail() string {
 	if x != nil {
 		return x.Email
 	}
 	return ""
 }
 
-func (x *LoginRequest) GetPassword() string {
+func (x *CredentialSignInRequest) GetPassword() string {
 	if x != nil {
 		return x.Password
 	}
 	return ""
 }
 
-type LoginResponse struct {
+type CredentialSignUpRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *LoginResponse) Reset() {
-	*x = LoginResponse{}
+func (x *CredentialSignUpRequest) Reset() {
+	*x = CredentialSignUpRequest{}
 	mi := &file_auth_v1_auth_service_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *LoginResponse) String() string {
+func (x *CredentialSignUpRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LoginResponse) ProtoMessage() {}
+func (*CredentialSignUpRequest) ProtoMessage() {}
 
-func (x *LoginResponse) ProtoReflect() protoreflect.Message {
+func (x *CredentialSignUpRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_auth_v1_auth_service_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -106,12 +108,114 @@ func (x *LoginResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LoginResponse.ProtoReflect.Descriptor instead.
-func (*LoginResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use CredentialSignUpRequest.ProtoReflect.Descriptor instead.
+func (*CredentialSignUpRequest) Descriptor() ([]byte, []int) {
 	return file_auth_v1_auth_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *LoginResponse) GetAccessToken() string {
+func (x *CredentialSignUpRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *CredentialSignUpRequest) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+func (x *CredentialSignUpRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type CredentialSignInResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CredentialSignInResponse) Reset() {
+	*x = CredentialSignInResponse{}
+	mi := &file_auth_v1_auth_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CredentialSignInResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CredentialSignInResponse) ProtoMessage() {}
+
+func (x *CredentialSignInResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_v1_auth_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CredentialSignInResponse.ProtoReflect.Descriptor instead.
+func (*CredentialSignInResponse) Descriptor() ([]byte, []int) {
+	return file_auth_v1_auth_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CredentialSignInResponse) GetAccessToken() string {
+	if x != nil {
+		return x.AccessToken
+	}
+	return ""
+}
+
+type CredentialSignUpResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CredentialSignUpResponse) Reset() {
+	*x = CredentialSignUpResponse{}
+	mi := &file_auth_v1_auth_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CredentialSignUpResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CredentialSignUpResponse) ProtoMessage() {}
+
+func (x *CredentialSignUpResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_v1_auth_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CredentialSignUpResponse.ProtoReflect.Descriptor instead.
+func (*CredentialSignUpResponse) Descriptor() ([]byte, []int) {
+	return file_auth_v1_auth_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CredentialSignUpResponse) GetAccessToken() string {
 	if x != nil {
 		return x.AccessToken
 	}
@@ -122,14 +226,21 @@ var File_auth_v1_auth_service_proto protoreflect.FileDescriptor
 
 const file_auth_v1_auth_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1aauth/v1/auth_service.proto\x12\aauth.v1\x1a\x1bbuf/validate/validate.proto\"r\n" +
-	"\fLoginRequest\x120\n" +
+	"\x1aauth/v1/auth_service.proto\x12\aauth.v1\x1a\x1bbuf/validate/validate.proto\"}\n" +
+	"\x17CredentialSignInRequest\x120\n" +
 	"\x05email\x18\x01 \x01(\tB\x1a\xbaH\x17r\x15\x92\x02\x10john@example.com`\x01R\x05email\x120\n" +
-	"\bpassword\x18\x02 \x01(\tB\x14\xbaH\x11r\x0f\x10\b\x18 \x92\x02\bpasswordR\bpassword\":\n" +
-	"\rLoginResponse\x12)\n" +
-	"\faccess_token\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vaccessToken2E\n" +
-	"\vAuthService\x126\n" +
-	"\x05Login\x12\x15.auth.v1.LoginRequest\x1a\x16.auth.v1.LoginResponseB\x86\x01\n" +
+	"\bpassword\x18\x02 \x01(\tB\x14\xbaH\x11r\x0f\x10\b\x18 \x92\x02\bpasswordR\bpassword\"\xa8\x01\n" +
+	"\x17CredentialSignUpRequest\x120\n" +
+	"\x05email\x18\x01 \x01(\tB\x1a\xbaH\x17r\x15\x92\x02\x10john@example.com`\x01R\x05email\x120\n" +
+	"\bpassword\x18\x02 \x01(\tB\x14\xbaH\x11r\x0f\x10\b\x18 \x92\x02\bpasswordR\bpassword\x12)\n" +
+	"\x04name\x18\x03 \x01(\tB\x15\xbaH\x12r\x10\x10\x01\x18\xff\x01\x92\x02\bJohn DoeR\x04name\"E\n" +
+	"\x18CredentialSignInResponse\x12)\n" +
+	"\faccess_token\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vaccessToken\"E\n" +
+	"\x18CredentialSignUpResponse\x12)\n" +
+	"\faccess_token\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vaccessToken2\xbf\x01\n" +
+	"\vAuthService\x12W\n" +
+	"\x10CredentialSignIn\x12 .auth.v1.CredentialSignInRequest\x1a!.auth.v1.CredentialSignInResponse\x12W\n" +
+	"\x10CredentialSignUp\x12 .auth.v1.CredentialSignUpRequest\x1a!.auth.v1.CredentialSignUpResponseB\x86\x01\n" +
 	"\vcom.auth.v1B\x10AuthServiceProtoP\x01Z(tivecs.my.id/template/gen/auth/v1;authv1\xa2\x02\x03AXX\xaa\x02\aAuth.V1\xca\x02\aAuth\\V1\xe2\x02\x13Auth\\V1\\GPBMetadata\xea\x02\bAuth::V1b\x06proto3"
 
 var (
@@ -144,16 +255,20 @@ func file_auth_v1_auth_service_proto_rawDescGZIP() []byte {
 	return file_auth_v1_auth_service_proto_rawDescData
 }
 
-var file_auth_v1_auth_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_auth_v1_auth_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_auth_v1_auth_service_proto_goTypes = []any{
-	(*LoginRequest)(nil),  // 0: auth.v1.LoginRequest
-	(*LoginResponse)(nil), // 1: auth.v1.LoginResponse
+	(*CredentialSignInRequest)(nil),  // 0: auth.v1.CredentialSignInRequest
+	(*CredentialSignUpRequest)(nil),  // 1: auth.v1.CredentialSignUpRequest
+	(*CredentialSignInResponse)(nil), // 2: auth.v1.CredentialSignInResponse
+	(*CredentialSignUpResponse)(nil), // 3: auth.v1.CredentialSignUpResponse
 }
 var file_auth_v1_auth_service_proto_depIdxs = []int32{
-	0, // 0: auth.v1.AuthService.Login:input_type -> auth.v1.LoginRequest
-	1, // 1: auth.v1.AuthService.Login:output_type -> auth.v1.LoginResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	0, // 0: auth.v1.AuthService.CredentialSignIn:input_type -> auth.v1.CredentialSignInRequest
+	1, // 1: auth.v1.AuthService.CredentialSignUp:input_type -> auth.v1.CredentialSignUpRequest
+	2, // 2: auth.v1.AuthService.CredentialSignIn:output_type -> auth.v1.CredentialSignInResponse
+	3, // 3: auth.v1.AuthService.CredentialSignUp:output_type -> auth.v1.CredentialSignUpResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -170,7 +285,7 @@ func file_auth_v1_auth_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_v1_auth_service_proto_rawDesc), len(file_auth_v1_auth_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

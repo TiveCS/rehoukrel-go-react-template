@@ -4,12 +4,12 @@ info:
   description: API documentation for API
   version: 1.0.0
 paths:
-  /auth.v1.AuthService/Login:
+  /auth.v1.AuthService/CredentialSignIn:
     post:
       tags:
         - auth.v1.AuthService
-      summary: Login
-      operationId: auth.v1.AuthService.Login
+      summary: CredentialSignIn
+      operationId: auth.v1.AuthService.CredentialSignIn
       parameters:
         - name: Connect-Protocol-Version
           in: header
@@ -27,7 +27,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/auth.v1.LoginRequest'
+              $ref: '#/components/schemas/auth.v1.CredentialSignInRequest'
         required: true
       responses:
         default:
@@ -41,10 +41,48 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/auth.v1.LoginResponse'
+                $ref: '#/components/schemas/auth.v1.CredentialSignInResponse'
+  /auth.v1.AuthService/CredentialSignUp:
+    post:
+      tags:
+        - auth.v1.AuthService
+      summary: CredentialSignUp
+      operationId: auth.v1.AuthService.CredentialSignUp
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/auth.v1.CredentialSignUpRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/auth.v1.CredentialSignUpResponse'
 components:
   schemas:
-    auth.v1.LoginRequest:
+    auth.v1.CredentialSignInRequest:
       type: object
       properties:
         email:
@@ -60,15 +98,50 @@ components:
           title: password
           maxLength: 32
           minLength: 8
-      title: LoginRequest
+      title: CredentialSignInRequest
       additionalProperties: false
-    auth.v1.LoginResponse:
+    auth.v1.CredentialSignInResponse:
       type: object
       properties:
         accessToken:
           type: string
           title: access_token
-      title: LoginResponse
+      title: CredentialSignInResponse
+      required:
+        - accessToken
+      additionalProperties: false
+    auth.v1.CredentialSignUpRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          examples:
+            - john@example.com
+          title: email
+          format: email
+        password:
+          type: string
+          examples:
+            - password
+          title: password
+          maxLength: 32
+          minLength: 8
+        name:
+          type: string
+          examples:
+            - John Doe
+          title: name
+          maxLength: 255
+          minLength: 1
+      title: CredentialSignUpRequest
+      additionalProperties: false
+    auth.v1.CredentialSignUpResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          title: access_token
+      title: CredentialSignUpResponse
       required:
         - accessToken
       additionalProperties: false

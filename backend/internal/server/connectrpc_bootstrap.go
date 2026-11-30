@@ -9,13 +9,14 @@ import (
 	api "tivecs.my.id/template/api/auth"
 
 	"github.com/labstack/echo/v5"
+	"gorm.io/gorm"
 )
 
-func BoostrapConnectRPC(e *echo.Echo) *connect.Server {
+func BoostrapConnectRPC(e *echo.Echo, db *gorm.DB) *connect.Server {
 	mux := http.NewServeMux()
 	server := connect.NewServer(validate.NewServerInterceptor())
 
-	api.RegisterAuthServiceHandlerV1(server)
+	api.RegisterAuthService(server, db)
 
 	connecthttp.Mount(mux, server)
 
