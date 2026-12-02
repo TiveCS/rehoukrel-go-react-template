@@ -30,6 +30,12 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # IntelliJ based IDEs
 .idea
 
+# Go debugger (Delve) build artifacts
+__debug_bin*
+
+# Machine-local Zed switch (e.g. routing Delve through WSL), see .zed/debug.json
+.zed/settings.json
+
 # Finder (MacOS) folder config
 .DS_Store
 

@@ -106,9 +106,13 @@ components:
         accessToken:
           type: string
           title: access_token
+        refreshToken:
+          type: string
+          title: refresh_token
       title: CredentialSignInResponse
       required:
         - accessToken
+        - refreshToken
       additionalProperties: false
     auth.v1.CredentialSignUpRequest:
       type: object
@@ -141,9 +145,13 @@ components:
         accessToken:
           type: string
           title: access_token
+        refreshToken:
+          type: string
+          title: refresh_token
       title: CredentialSignUpResponse
       required:
         - accessToken
+        - refreshToken
       additionalProperties: false
     connect-protocol-version:
       type: number

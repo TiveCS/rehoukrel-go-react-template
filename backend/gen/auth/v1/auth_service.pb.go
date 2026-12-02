@@ -137,6 +137,7 @@ func (x *CredentialSignUpRequest) GetName() string {
 type CredentialSignInResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	RefreshToken  string                 `protobuf:"bytes,2,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -178,9 +179,17 @@ func (x *CredentialSignInResponse) GetAccessToken() string {
 	return ""
 }
 
+func (x *CredentialSignInResponse) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
 type CredentialSignUpResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	RefreshToken  string                 `protobuf:"bytes,2,opt,name=refresh_token,json=refreshToken,proto3" json:"refresh_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -222,6 +231,13 @@ func (x *CredentialSignUpResponse) GetAccessToken() string {
 	return ""
 }
 
+func (x *CredentialSignUpResponse) GetRefreshToken() string {
+	if x != nil {
+		return x.RefreshToken
+	}
+	return ""
+}
+
 var File_auth_v1_auth_service_proto protoreflect.FileDescriptor
 
 const file_auth_v1_auth_service_proto_rawDesc = "" +
@@ -233,11 +249,13 @@ const file_auth_v1_auth_service_proto_rawDesc = "" +
 	"\x17CredentialSignUpRequest\x120\n" +
 	"\x05email\x18\x01 \x01(\tB\x1a\xbaH\x17r\x15\x92\x02\x10john@example.com`\x01R\x05email\x120\n" +
 	"\bpassword\x18\x02 \x01(\tB\x14\xbaH\x11r\x0f\x10\b\x18 \x92\x02\bpasswordR\bpassword\x12)\n" +
-	"\x04name\x18\x03 \x01(\tB\x15\xbaH\x12r\x10\x10\x01\x18\xff\x01\x92\x02\bJohn DoeR\x04name\"E\n" +
+	"\x04name\x18\x03 \x01(\tB\x15\xbaH\x12r\x10\x10\x01\x18\xff\x01\x92\x02\bJohn DoeR\x04name\"r\n" +
 	"\x18CredentialSignInResponse\x12)\n" +
-	"\faccess_token\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vaccessToken\"E\n" +
+	"\faccess_token\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vaccessToken\x12+\n" +
+	"\rrefresh_token\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\frefreshToken\"r\n" +
 	"\x18CredentialSignUpResponse\x12)\n" +
-	"\faccess_token\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vaccessToken2\xbf\x01\n" +
+	"\faccess_token\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\vaccessToken\x12+\n" +
+	"\rrefresh_token\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\frefreshToken2\xbf\x01\n" +
 	"\vAuthService\x12W\n" +
 	"\x10CredentialSignIn\x12 .auth.v1.CredentialSignInRequest\x1a!.auth.v1.CredentialSignInResponse\x12W\n" +
 	"\x10CredentialSignUp\x12 .auth.v1.CredentialSignUpRequest\x1a!.auth.v1.CredentialSignUpResponseB\x86\x01\n" +

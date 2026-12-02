@@ -12,7 +12,11 @@ type UUIDEntity struct {
 
 func (u *UUIDEntity) BeforeCreate(tx *gorm.DB) error {
 	if u.ID == uuid.Nil {
-		u.ID = uuid.New()
+		id, err := uuid.NewV7()
+		if err != nil {
+			return err
+		}
+		u.ID = id
 	}
 	return nil
 }

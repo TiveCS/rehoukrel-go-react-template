@@ -20,7 +20,7 @@ func LoadDatabase(env *server.Enviroment) (*gorm.DB, error) {
 
 func AutoMigrateEntities(db *gorm.DB) error {
 	if err := db.AutoMigrate(
-		&entities.User{}, &entities.Account{},
+		&entities.User{}, &entities.Account{}, &entities.Session{},
 	); err != nil {
 		return fmt.Errorf("migrate database: %w", err)
 	}

@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file auth/v1/auth_service.proto.
  */
 export const file_auth_v1_auth_service: GenFile = /*@__PURE__*/
-  fileDesc("ChphdXRoL3YxL2F1dGhfc2VydmljZS5wcm90bxIHYXV0aC52MSJsChdDcmVkZW50aWFsU2lnbkluUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkIpEBChdDcmVkZW50aWFsU2lnblVwUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkEiMKBG5hbWUYAyABKAlCFbpIEnIQEAEY/wGSAghKb2huIERvZSI4ChhDcmVkZW50aWFsU2lnbkluUmVzcG9uc2USHAoMYWNjZXNzX3Rva2VuGAEgASgJQga6SAPIAQEiOAoYQ3JlZGVudGlhbFNpZ25VcFJlc3BvbnNlEhwKDGFjY2Vzc190b2tlbhgBIAEoCUIGukgDyAEBMr8BCgtBdXRoU2VydmljZRJXChBDcmVkZW50aWFsU2lnbkluEiAuYXV0aC52MS5DcmVkZW50aWFsU2lnbkluUmVxdWVzdBohLmF1dGgudjEuQ3JlZGVudGlhbFNpZ25JblJlc3BvbnNlElcKEENyZWRlbnRpYWxTaWduVXASIC5hdXRoLnYxLkNyZWRlbnRpYWxTaWduVXBSZXF1ZXN0GiEuYXV0aC52MS5DcmVkZW50aWFsU2lnblVwUmVzcG9uc2VChgEKC2NvbS5hdXRoLnYxQhBBdXRoU2VydmljZVByb3RvUAFaKHRpdmVjcy5teS5pZC90ZW1wbGF0ZS9nZW4vYXV0aC92MTthdXRodjGiAgNBWFiqAgdBdXRoLlYxygIHQXV0aFxWMeICE0F1dGhcVjFcR1BCTWV0YWRhdGHqAghBdXRoOjpWMWIGcHJvdG8z", [file_buf_validate_validate]);
+  fileDesc("ChphdXRoL3YxL2F1dGhfc2VydmljZS5wcm90bxIHYXV0aC52MSJsChdDcmVkZW50aWFsU2lnbkluUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkIpEBChdDcmVkZW50aWFsU2lnblVwUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkEiMKBG5hbWUYAyABKAlCFbpIEnIQEAEY/wGSAghKb2huIERvZSJXChhDcmVkZW50aWFsU2lnbkluUmVzcG9uc2USHAoMYWNjZXNzX3Rva2VuGAEgASgJQga6SAPIAQESHQoNcmVmcmVzaF90b2tlbhgCIAEoCUIGukgDyAEBIlcKGENyZWRlbnRpYWxTaWduVXBSZXNwb25zZRIcCgxhY2Nlc3NfdG9rZW4YASABKAlCBrpIA8gBARIdCg1yZWZyZXNoX3Rva2VuGAIgASgJQga6SAPIAQEyvwEKC0F1dGhTZXJ2aWNlElcKEENyZWRlbnRpYWxTaWduSW4SIC5hdXRoLnYxLkNyZWRlbnRpYWxTaWduSW5SZXF1ZXN0GiEuYXV0aC52MS5DcmVkZW50aWFsU2lnbkluUmVzcG9uc2USVwoQQ3JlZGVudGlhbFNpZ25VcBIgLmF1dGgudjEuQ3JlZGVudGlhbFNpZ25VcFJlcXVlc3QaIS5hdXRoLnYxLkNyZWRlbnRpYWxTaWduVXBSZXNwb25zZUKGAQoLY29tLmF1dGgudjFCEEF1dGhTZXJ2aWNlUHJvdG9QAVoodGl2ZWNzLm15LmlkL3RlbXBsYXRlL2dlbi9hdXRoL3YxO2F1dGh2MaICA0FYWKoCB0F1dGguVjHKAgdBdXRoXFYx4gITQXV0aFxWMVxHUEJNZXRhZGF0YeoCCEF1dGg6OlYxYgZwcm90bzM", [file_buf_validate_validate]);
 
 /**
  * @generated from message auth.v1.CredentialSignInRequest
@@ -70,6 +70,11 @@ export type CredentialSignInResponse = Message<"auth.v1.CredentialSignInResponse
    * @generated from field: string access_token = 1;
    */
   accessToken: string;
+
+  /**
+   * @generated from field: string refresh_token = 2;
+   */
+  refreshToken: string;
 };
 
 /**
@@ -87,6 +92,11 @@ export type CredentialSignUpResponse = Message<"auth.v1.CredentialSignUpResponse
    * @generated from field: string access_token = 1;
    */
   accessToken: string;
+
+  /**
+   * @generated from field: string refresh_token = 2;
+   */
+  refreshToken: string;
 };
 
 /**

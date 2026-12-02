@@ -16,6 +16,7 @@ var User = struct {
 	CreatedAt    field.Time
 	UpdatedAt    field.Time
 	UserAccounts field.Slice[entities.Account]
+	Sessions     field.Slice[entities.Session]
 }{
 	ID:           field.Field[uuid.UUID]{}.WithColumn("id"),
 	Name:         field.String{}.WithColumn("name"),
@@ -24,6 +25,7 @@ var User = struct {
 	CreatedAt:    field.Time{}.WithColumn("created_at"),
 	UpdatedAt:    field.Time{}.WithColumn("updated_at"),
 	UserAccounts: field.Slice[entities.Account]{}.WithName("UserAccounts"),
+	Sessions:     field.Slice[entities.Session]{}.WithName("Sessions"),
 }
 
 var Account = struct {
@@ -46,4 +48,30 @@ var Account = struct {
 	CreatedAt:      field.Time{}.WithColumn("created_at"),
 	UpdatedAt:      field.Time{}.WithColumn("updated_at"),
 	User:           field.Struct[entities.User]{}.WithName("User"),
+}
+
+var Session = struct {
+	ID               field.Field[uuid.UUID]
+	UserID           field.Field[uuid.UUID]
+	FamilyID         field.Field[uuid.UUID]
+	RefreshTokenHash field.String
+	UserAgent        field.String
+	UsedAt           field.Time
+	RevokedAt        field.Time
+	ExpiresAt        field.Time
+	CreatedAt        field.Time
+	UpdatedAt        field.Time
+	User             field.Struct[entities.User]
+}{
+	ID:               field.Field[uuid.UUID]{}.WithColumn("id"),
+	UserID:           field.Field[uuid.UUID]{}.WithColumn("user_id"),
+	FamilyID:         field.Field[uuid.UUID]{}.WithColumn("family_id"),
+	RefreshTokenHash: field.String{}.WithColumn("refresh_token_hash"),
+	UserAgent:        field.String{}.WithColumn("user_agent"),
+	UsedAt:           field.Time{}.WithColumn("used_at"),
+	RevokedAt:        field.Time{}.WithColumn("revoked_at"),
+	ExpiresAt:        field.Time{}.WithColumn("expires_at"),
+	CreatedAt:        field.Time{}.WithColumn("created_at"),
+	UpdatedAt:        field.Time{}.WithColumn("updated_at"),
+	User:             field.Struct[entities.User]{}.WithName("User"),
 }

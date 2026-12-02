@@ -1,0 +1,26 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+//
+// One config for every machine. Machines where security software (e.g. Sophos
+// HollowProcessGuard) kills native dlv.exe can route Delve through WSL instead
+// by adding a machine-local, gitignored .zed/settings.json:
+//   { "dap": { "Delve": { "binary": "<repo>\\.zed\\dlv-wsl.cmd" } } }
+// (needs Go + Delve installed inside WSL). The WSL proxy (.zed/dlv-wsl.py)
+// converts the Windows paths below, so this file needs no changes.
+[
+  {
+    // Delve runs `go build` from the repo root (not `cwd`), so the root
+    // go.work is what lets it find the backend module.
+    // cwd = backend so godotenv.Load() finds backend/.env at runtime.
+    "label": "Go: Debug server",
+    "adapter": "Delve",
+    "request": "launch",
+    "mode": "debug",
+    "program": "$ZED_WORKTREE_ROOT/backend",
+    "cwd": "$ZED_WORKTREE_ROOT/backend",
+    // "args": [],
+    // "buildFlags": [],
+  },
+]

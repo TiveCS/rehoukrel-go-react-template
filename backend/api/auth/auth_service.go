@@ -2,7 +2,14 @@ package api
 
 import (
 	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/hex"
 	"errors"
+	"time"
+
+	"github.com/google/uuid"
 
 	"connectrpc.com/connect/v2"
 	bcrypt "golang.org/x/crypto/bcrypt"
@@ -19,37 +26,58 @@ type AuthService struct {
 
 // CredentialSignIn implements [authv1connect.AuthServiceHandler].
 func (a *AuthService) CredentialSignIn(ctx context.Context, req *authv1.CredentialSignInRequest) (*authv1.CredentialSignInResponse, error) {
-	account, err := gorm.G[*entities.Account](a.DB).Where(
+	account, err := gorm.G[entities.Account](a.DB).Where(
 		database.Account.Provider.Eq(entities.CredentialProvider),
 		database.Account.Email.Eq(req.Email),
 	).First(ctx)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, connect.NewError(connect.CodeUnauthenticated, "credentials not found")
+			return nil, connect.NewError(connect.CodeUnauthenticated, "invalid email or password")
 		}
 		return nil, err
 	}
 
-	if account == nil {
-		return nil, connect.NewError(connect.CodeUnauthenticated, "credentials not found")
+	err = bcrypt.CompareHashAndPassword([]byte(account.Password), []byte(req.Password))
+	if err != nil {
+		return nil, connect.NewError(connect.CodeUnauthenticated, "invalid email or password")
+	}
+
+	refreshToken, _, err := newSession(ctx, a.DB, &account.User, "")
+	if err != nil {
+		return nil, err
 	}
 
 	return &authv1.CredentialSignInResponse{
-		AccessToken: account.ID.String(),
+		AccessToken:  account.ID.String(),
+		RefreshToken: refreshToken,
 	}, nil
 }
 
 // CredentialSignUp implements [authv1connect.AuthServiceHandler].
 func (a *AuthService) CredentialSignUp(ctx context.Context, req *authv1.CredentialSignUpRequest) (*authv1.CredentialSignUpResponse, error) {
-	existing, err := gorm.G[*entities.Account](a.DB).Where(
+	acc, err := gorm.G[entities.Account](a.DB).Where(
+		database.Account.Provider.Eq(entities.CredentialProvider),
 		database.Account.Email.Eq(req.Email),
 	).First(ctx)
 	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
 	}
 
-	if existing != nil {
-		return nil, connect.NewError(connect.CodeAlreadyExists, "duplicate credentials")
+	if acc.ID != uuid.Nil {
+		return nil, connect.NewError(connect.CodeAlreadyExists, "account already exists")
+	}
+
+	targetUser, err := gorm.G[entities.User](a.DB).Where(
+		database.User.Email.Eq(req.Email),
+	).First(ctx)
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		targetUser = entities.User{
+			Email: req.Email,
+			Name:  req.Name,
+		}
 	}
 
 	passHash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
@@ -61,10 +89,7 @@ func (a *AuthService) CredentialSignUp(ctx context.Context, req *authv1.Credenti
 		Provider: entities.CredentialProvider,
 		Password: string(passHash),
 		Email:    req.Email,
-		User: entities.User{
-			Name:  req.Name,
-			Email: req.Email,
-		},
+		User:     targetUser,
 	}
 
 	err = gorm.G[entities.Account](a.DB).Create(ctx, account)
@@ -81,4 +106,100 @@ func RegisterAuthService(c *connect.Server, db *gorm.DB) *connect.Server {
 	service := &AuthService{DB: db}
 	authv1connect.RegisterAuthServiceHandler(c, service)
 	return c
+}
+
+func newRefreshToken() (string, error) {
+	b := make([]byte, 32)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
+	}
+	return base64.URLEncoding.EncodeToString(b), nil
+}
+
+func hashToken(token string) string {
+	sum := sha256.Sum256([]byte(token))
+	return hex.EncodeToString(sum[:])
+}
+
+func newExpiryTime() *time.Time {
+	expiry := time.Now().Add(7 * 24 * time.Hour).UTC()
+	return &expiry
+}
+
+func prepareSessionPayload() (refreshToken string, familyID uuid.UUID, expiredAt *time.Time, err error) {
+	familyID, err = uuid.NewV7()
+	if err != nil {
+		return "", uuid.Nil, nil, err
+	}
+
+	refreshToken, err = newRefreshToken()
+	if err != nil {
+		return "", uuid.Nil, nil, err
+	}
+
+	expiredAt = newExpiryTime()
+
+	return refreshToken, familyID, expiredAt, nil
+}
+
+func newSession(ctx context.Context, db *gorm.DB, u *entities.User, userAgent string) (string, *entities.Session, error) {
+	refreshToken, familyID, expiredAt, err := prepareSessionPayload()
+	if err != nil {
+		return "", nil, err
+	}
+
+	session := &entities.Session{
+		FamilyID:         familyID,
+		UserID:           u.ID,
+		ExpiresAt:        *expiredAt,
+		RefreshTokenHash: hashToken(refreshToken),
+		UserAgent:        userAgent,
+	}
+
+	if err := gorm.G[entities.Session](db).Create(ctx, session); err != nil {
+		return "", nil, err
+	}
+
+	return refreshToken, session, nil
+}
+
+func refreshSession(ctx context.Context, db *gorm.DB, refreshToken string, userAgent string) (*entities.Session, error) {
+	oldSession, err := gorm.G[entities.Session](db).Where(
+		database.Session.RefreshTokenHash.Eq(hashToken(refreshToken)),
+	).First(ctx)
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+
+	now := time.Now().UTC()
+
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, connect.NewError(connect.CodeUnauthenticated, "invalid session")
+	}
+
+	if oldSession.RevokedAt != nil {
+		return nil, connect.NewError(connect.CodeUnauthenticated, "session revoked")
+	}
+
+	if oldSession.ExpiresAt.Before(now) {
+		return nil, connect.NewError(connect.CodeUnauthenticated, "session expired")
+	}
+
+	newToken, err := newRefreshToken()
+	if err != nil {
+		return nil, err
+	}
+
+	newSession := &entities.Session{
+		UserID:           oldSession.UserID,
+		FamilyID:         oldSession.FamilyID,
+		RefreshTokenHash: hashToken(newToken),
+		UserAgent:        userAgent,
+		ExpiresAt:        *newExpiryTime(),
+	}
+	if err = gorm.G[entities.Session](db).Create(ctx, newSession); err != nil {
+		return nil, err
+	}
+
+	return newSession, nil
 }
