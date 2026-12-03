@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file auth/v1/auth_service.proto.
  */
 export const file_auth_v1_auth_service: GenFile = /*@__PURE__*/
-  fileDesc("ChphdXRoL3YxL2F1dGhfc2VydmljZS5wcm90bxIHYXV0aC52MSJsChdDcmVkZW50aWFsU2lnbkluUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkIpEBChdDcmVkZW50aWFsU2lnblVwUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkEiMKBG5hbWUYAyABKAlCFbpIEnIQEAEY/wGSAghKb2huIERvZSJXChhDcmVkZW50aWFsU2lnbkluUmVzcG9uc2USHAoMYWNjZXNzX3Rva2VuGAEgASgJQga6SAPIAQESHQoNcmVmcmVzaF90b2tlbhgCIAEoCUIGukgDyAEBIlcKGENyZWRlbnRpYWxTaWduVXBSZXNwb25zZRIcCgxhY2Nlc3NfdG9rZW4YASABKAlCBrpIA8gBARIdCg1yZWZyZXNoX3Rva2VuGAIgASgJQga6SAPIAQEyvwEKC0F1dGhTZXJ2aWNlElcKEENyZWRlbnRpYWxTaWduSW4SIC5hdXRoLnYxLkNyZWRlbnRpYWxTaWduSW5SZXF1ZXN0GiEuYXV0aC52MS5DcmVkZW50aWFsU2lnbkluUmVzcG9uc2USVwoQQ3JlZGVudGlhbFNpZ25VcBIgLmF1dGgudjEuQ3JlZGVudGlhbFNpZ25VcFJlcXVlc3QaIS5hdXRoLnYxLkNyZWRlbnRpYWxTaWduVXBSZXNwb25zZUKGAQoLY29tLmF1dGgudjFCEEF1dGhTZXJ2aWNlUHJvdG9QAVoodGl2ZWNzLm15LmlkL3RlbXBsYXRlL2dlbi9hdXRoL3YxO2F1dGh2MaICA0FYWKoCB0F1dGguVjHKAgdBdXRoXFYx4gITQXV0aFxWMVxHUEJNZXRhZGF0YeoCCEF1dGg6OlYxYgZwcm90bzM", [file_buf_validate_validate]);
+  fileDesc("ChphdXRoL3YxL2F1dGhfc2VydmljZS5wcm90bxIHYXV0aC52MSJsChdDcmVkZW50aWFsU2lnbkluUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkIpEBChdDcmVkZW50aWFsU2lnblVwUmVxdWVzdBIpCgVlbWFpbBgBIAEoCUIaukgXchWSAhBqb2huQGV4YW1wbGUuY29tYAESJgoIcGFzc3dvcmQYAiABKAlCFLpIEXIPEAgYIJICCHBhc3N3b3JkEiMKBG5hbWUYAyABKAlCFbpIEnIQEAEY/wGSAghKb2huIERvZSI0ChNSZWZyZXNoVG9rZW5SZXF1ZXN0Eh0KDXJlZnJlc2hfdG9rZW4YASABKAlCBrpIA8gBASJTChRSZWZyZXNoVG9rZW5SZXNwb25zZRIcCgxhY2Nlc3NfdG9rZW4YASABKAlCBrpIA8gBARIdCg1yZWZyZXNoX3Rva2VuGAIgASgJQga6SAPIAQEiVwoYQ3JlZGVudGlhbFNpZ25JblJlc3BvbnNlEhwKDGFjY2Vzc190b2tlbhgBIAEoCUIGukgDyAEBEh0KDXJlZnJlc2hfdG9rZW4YAiABKAlCBrpIA8gBASJXChhDcmVkZW50aWFsU2lnblVwUmVzcG9uc2USHAoMYWNjZXNzX3Rva2VuGAEgASgJQga6SAPIAQESHQoNcmVmcmVzaF90b2tlbhgCIAEoCUIGukgDyAEBMowCCgtBdXRoU2VydmljZRJXChBDcmVkZW50aWFsU2lnbkluEiAuYXV0aC52MS5DcmVkZW50aWFsU2lnbkluUmVxdWVzdBohLmF1dGgudjEuQ3JlZGVudGlhbFNpZ25JblJlc3BvbnNlElcKEENyZWRlbnRpYWxTaWduVXASIC5hdXRoLnYxLkNyZWRlbnRpYWxTaWduVXBSZXF1ZXN0GiEuYXV0aC52MS5DcmVkZW50aWFsU2lnblVwUmVzcG9uc2USSwoMUmVmcmVzaFRva2VuEhwuYXV0aC52MS5SZWZyZXNoVG9rZW5SZXF1ZXN0Gh0uYXV0aC52MS5SZWZyZXNoVG9rZW5SZXNwb25zZUKGAQoLY29tLmF1dGgudjFCEEF1dGhTZXJ2aWNlUHJvdG9QAVoodGl2ZWNzLm15LmlkL3RlbXBsYXRlL2dlbi9hdXRoL3YxO2F1dGh2MaICA0FYWKoCB0F1dGguVjHKAgdBdXRoXFYx4gITQXV0aFxWMVxHUEJNZXRhZGF0YeoCCEF1dGg6OlYxYgZwcm90bzM", [file_buf_validate_validate]);
 
 /**
  * @generated from message auth.v1.CredentialSignInRequest
@@ -63,6 +63,45 @@ export const CredentialSignUpRequestSchema: GenMessage<CredentialSignUpRequest> 
   messageDesc(file_auth_v1_auth_service, 1);
 
 /**
+ * @generated from message auth.v1.RefreshTokenRequest
+ */
+export type RefreshTokenRequest = Message<"auth.v1.RefreshTokenRequest"> & {
+  /**
+   * @generated from field: string refresh_token = 1;
+   */
+  refreshToken: string;
+};
+
+/**
+ * Describes the message auth.v1.RefreshTokenRequest.
+ * Use `create(RefreshTokenRequestSchema)` to create a new message.
+ */
+export const RefreshTokenRequestSchema: GenMessage<RefreshTokenRequest> = /*@__PURE__*/
+  messageDesc(file_auth_v1_auth_service, 2);
+
+/**
+ * @generated from message auth.v1.RefreshTokenResponse
+ */
+export type RefreshTokenResponse = Message<"auth.v1.RefreshTokenResponse"> & {
+  /**
+   * @generated from field: string access_token = 1;
+   */
+  accessToken: string;
+
+  /**
+   * @generated from field: string refresh_token = 2;
+   */
+  refreshToken: string;
+};
+
+/**
+ * Describes the message auth.v1.RefreshTokenResponse.
+ * Use `create(RefreshTokenResponseSchema)` to create a new message.
+ */
+export const RefreshTokenResponseSchema: GenMessage<RefreshTokenResponse> = /*@__PURE__*/
+  messageDesc(file_auth_v1_auth_service, 3);
+
+/**
  * @generated from message auth.v1.CredentialSignInResponse
  */
 export type CredentialSignInResponse = Message<"auth.v1.CredentialSignInResponse"> & {
@@ -82,7 +121,7 @@ export type CredentialSignInResponse = Message<"auth.v1.CredentialSignInResponse
  * Use `create(CredentialSignInResponseSchema)` to create a new message.
  */
 export const CredentialSignInResponseSchema: GenMessage<CredentialSignInResponse> = /*@__PURE__*/
-  messageDesc(file_auth_v1_auth_service, 2);
+  messageDesc(file_auth_v1_auth_service, 4);
 
 /**
  * @generated from message auth.v1.CredentialSignUpResponse
@@ -104,7 +143,7 @@ export type CredentialSignUpResponse = Message<"auth.v1.CredentialSignUpResponse
  * Use `create(CredentialSignUpResponseSchema)` to create a new message.
  */
 export const CredentialSignUpResponseSchema: GenMessage<CredentialSignUpResponse> = /*@__PURE__*/
-  messageDesc(file_auth_v1_auth_service, 3);
+  messageDesc(file_auth_v1_auth_service, 5);
 
 /**
  * @generated from service auth.v1.AuthService
@@ -125,6 +164,14 @@ export const AuthService: GenService<{
     methodKind: "unary";
     input: typeof CredentialSignUpRequestSchema;
     output: typeof CredentialSignUpResponseSchema;
+  },
+  /**
+   * @generated from rpc auth.v1.AuthService.RefreshToken
+   */
+  refreshToken: {
+    methodKind: "unary";
+    input: typeof RefreshTokenRequestSchema;
+    output: typeof RefreshTokenResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_auth_v1_auth_service, 0);

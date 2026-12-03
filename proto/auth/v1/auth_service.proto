@@ -33,6 +33,15 @@ message CredentialSignUpRequest {
   }];
 }
 
+message RefreshTokenRequest {
+  string refresh_token = 1 [(buf.validate.field).required = true];
+}
+
+message RefreshTokenResponse {
+  string access_token = 1 [(buf.validate.field).required = true];
+  string refresh_token = 2 [(buf.validate.field).required = true];
+}
+
 message CredentialSignInResponse {
   string access_token = 1 [(buf.validate.field).required = true];
   string refresh_token = 2 [(buf.validate.field).required = true];
@@ -46,4 +55,5 @@ message CredentialSignUpResponse {
 service AuthService {
   rpc CredentialSignIn(CredentialSignInRequest) returns (CredentialSignInResponse);
   rpc CredentialSignUp(CredentialSignUpRequest) returns (CredentialSignUpResponse);
+  rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
 }

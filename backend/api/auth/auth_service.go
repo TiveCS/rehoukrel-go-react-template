@@ -7,6 +7,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -20,18 +21,29 @@ import (
 	"tivecs.my.id/template/gen/database"
 )
 
+var dummyHash, _ = bcrypt.GenerateFromPassword([]byte("dummy-password"), bcrypt.DefaultCost)
+
 type AuthService struct {
 	DB *gorm.DB
 }
 
+// RefreshToken implements [authv1connect.AuthServiceHandler].
+func (a *AuthService) RefreshToken(context.Context, *authv1.RefreshTokenRequest) (*authv1.RefreshTokenResponse, error) {
+	panic("unimplemented")
+}
+
 // CredentialSignIn implements [authv1connect.AuthServiceHandler].
 func (a *AuthService) CredentialSignIn(ctx context.Context, req *authv1.CredentialSignInRequest) (*authv1.CredentialSignInResponse, error) {
+	email := strings.TrimSpace(strings.ToLower(req.Email))
+
 	account, err := gorm.G[entities.Account](a.DB).Where(
 		database.Account.Provider.Eq(entities.CredentialProvider),
-		database.Account.Email.Eq(req.Email),
+		database.Account.Email.Eq(email),
 	).First(ctx)
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
+			// Intentionally compare password with dummy to avoid timing attacks that can reveal if an account exists or not.
+			_ = bcrypt.CompareHashAndPassword(dummyHash, []byte(req.Password))
 			return nil, connect.NewError(connect.CodeUnauthenticated, "invalid email or password")
 		}
 		return nil, err
@@ -42,7 +54,7 @@ func (a *AuthService) CredentialSignIn(ctx context.Context, req *authv1.Credenti
 		return nil, connect.NewError(connect.CodeUnauthenticated, "invalid email or password")
 	}
 
-	refreshToken, _, err := newSession(ctx, a.DB, &account.User, "")
+	refreshToken, _, err := newSession(ctx, a.DB, account.UserID, "")
 	if err != nil {
 		return nil, err
 	}
@@ -55,9 +67,11 @@ func (a *AuthService) CredentialSignIn(ctx context.Context, req *authv1.Credenti
 
 // CredentialSignUp implements [authv1connect.AuthServiceHandler].
 func (a *AuthService) CredentialSignUp(ctx context.Context, req *authv1.CredentialSignUpRequest) (*authv1.CredentialSignUpResponse, error) {
+	email := strings.TrimSpace(strings.ToLower(req.Email))
+
 	acc, err := gorm.G[entities.Account](a.DB).Where(
 		database.Account.Provider.Eq(entities.CredentialProvider),
-		database.Account.Email.Eq(req.Email),
+		database.Account.Email.Eq(email),
 	).First(ctx)
 	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
@@ -68,7 +82,7 @@ func (a *AuthService) CredentialSignUp(ctx context.Context, req *authv1.Credenti
 	}
 
 	targetUser, err := gorm.G[entities.User](a.DB).Where(
-		database.User.Email.Eq(req.Email),
+		database.User.Email.Eq(email),
 	).First(ctx)
 	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
@@ -142,7 +156,7 @@ func prepareSessionPayload() (refreshToken string, familyID uuid.UUID, expiredAt
 	return refreshToken, familyID, expiredAt, nil
 }
 
-func newSession(ctx context.Context, db *gorm.DB, u *entities.User, userAgent string) (string, *entities.Session, error) {
+func newSession(ctx context.Context, db *gorm.DB, userID uuid.UUID, userAgent string) (string, *entities.Session, error) {
 	refreshToken, familyID, expiredAt, err := prepareSessionPayload()
 	if err != nil {
 		return "", nil, err
@@ -150,7 +164,7 @@ func newSession(ctx context.Context, db *gorm.DB, u *entities.User, userAgent st
 
 	session := &entities.Session{
 		FamilyID:         familyID,
-		UserID:           u.ID,
+		UserID:           userID,
 		ExpiresAt:        *expiredAt,
 		RefreshTokenHash: hashToken(refreshToken),
 		UserAgent:        userAgent,
@@ -163,43 +177,89 @@ func newSession(ctx context.Context, db *gorm.DB, u *entities.User, userAgent st
 	return refreshToken, session, nil
 }
 
-func refreshSession(ctx context.Context, db *gorm.DB, refreshToken string, userAgent string) (*entities.Session, error) {
+func revokeSessions(ctx context.Context, db *gorm.DB, familyID uuid.UUID) error {
+	now := time.Now().UTC()
+
+	_, err := gorm.G[entities.Session](db).
+		Where(database.Session.FamilyID.Eq(familyID), database.Session.RevokedAt.IsNull()).
+		Set(database.Session.RevokedAt.Set(now)).
+		Update(ctx)
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return err
+	}
+
+	return nil
+}
+
+func refreshSession(ctx context.Context, db *gorm.DB, refreshToken string, userAgent string) (string, *entities.Session, error) {
 	oldSession, err := gorm.G[entities.Session](db).Where(
 		database.Session.RefreshTokenHash.Eq(hashToken(refreshToken)),
 	).First(ctx)
 	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, err
+		return "", nil, err
 	}
 
 	now := time.Now().UTC()
 
 	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, connect.NewError(connect.CodeUnauthenticated, "invalid session")
+		return "", nil, connect.NewError(connect.CodeUnauthenticated, "invalid session")
 	}
 
 	if oldSession.RevokedAt != nil {
-		return nil, connect.NewError(connect.CodeUnauthenticated, "session revoked")
+		return "", nil, connect.NewError(connect.CodeUnauthenticated, "session revoked")
 	}
 
 	if oldSession.ExpiresAt.Before(now) {
-		return nil, connect.NewError(connect.CodeUnauthenticated, "session expired")
+		return "", nil, connect.NewError(connect.CodeUnauthenticated, "session expired")
 	}
 
-	newToken, err := newRefreshToken()
+	if oldSession.UsedAt != nil {
+		err := revokeSessions(ctx, db, oldSession.FamilyID)
+		if err != nil {
+			return "", nil, err
+		}
+		return "", nil, connect.NewError(connect.CodeUnauthenticated, "token used. please login again")
+	}
+
+	newRefreshToken, err := newRefreshToken()
 	if err != nil {
-		return nil, err
+		return "", nil, err
 	}
 
 	newSession := &entities.Session{
 		UserID:           oldSession.UserID,
 		FamilyID:         oldSession.FamilyID,
-		RefreshTokenHash: hashToken(newToken),
+		RefreshTokenHash: hashToken(newRefreshToken),
 		UserAgent:        userAgent,
-		ExpiresAt:        *newExpiryTime(),
-	}
-	if err = gorm.G[entities.Session](db).Create(ctx, newSession); err != nil {
-		return nil, err
+		ExpiresAt:        oldSession.ExpiresAt,
 	}
 
-	return newSession, nil
+	err = db.Transaction(func(tx *gorm.DB) error {
+		if err = gorm.G[entities.Session](tx).Create(ctx, newSession); err != nil {
+			return err
+		}
+
+		rows, err := gorm.G[entities.Session](tx).
+			Where(database.Session.ID.Eq(oldSession.ID)).
+			Set(database.Session.UsedAt.Set(now)).
+			Update(ctx)
+		if err != nil {
+			return err
+		}
+
+		if rows == 0 {
+			err := revokeSessions(ctx, tx, oldSession.FamilyID)
+			if err != nil {
+				return err
+			}
+			return errors.New("token used. please login again.")
+		}
+
+		return nil
+	})
+	if err != nil {
+		return "", nil, err
+	}
+
+	return newRefreshToken, newSession, nil
 }

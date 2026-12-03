@@ -80,6 +80,44 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/auth.v1.CredentialSignUpResponse'
+  /auth.v1.AuthService/RefreshToken:
+    post:
+      tags:
+        - auth.v1.AuthService
+      summary: RefreshToken
+      operationId: auth.v1.AuthService.RefreshToken
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/auth.v1.RefreshTokenRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/auth.v1.RefreshTokenResponse'
 components:
   schemas:
     auth.v1.CredentialSignInRequest:
@@ -149,6 +187,30 @@ components:
           type: string
           title: refresh_token
       title: CredentialSignUpResponse
+      required:
+        - accessToken
+        - refreshToken
+      additionalProperties: false
+    auth.v1.RefreshTokenRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+          title: refresh_token
+      title: RefreshTokenRequest
+      required:
+        - refreshToken
+      additionalProperties: false
+    auth.v1.RefreshTokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          title: access_token
+        refreshToken:
+          type: string
+          title: refresh_token
+      title: RefreshTokenResponse
       required:
         - accessToken
         - refreshToken

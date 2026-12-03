@@ -30,6 +30,8 @@ const (
 	// AuthServiceCredentialSignUpProcedure is the procedure name of the AuthService's CredentialSignUp
 	// RPC.
 	AuthServiceCredentialSignUpProcedure = "/auth.v1.AuthService/CredentialSignUp"
+	// AuthServiceRefreshTokenProcedure is the procedure name of the AuthService's RefreshToken RPC.
+	AuthServiceRefreshTokenProcedure = "/auth.v1.AuthService/RefreshToken"
 )
 
 var (
@@ -47,12 +49,20 @@ var (
 			Procedure:  AuthServiceCredentialSignUpProcedure,
 		}
 	})
+	authServiceRefreshTokenSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_auth_v1_auth_service_proto.Services().ByName("AuthService").Methods().ByName("RefreshToken"),
+			Procedure:  AuthServiceRefreshTokenProcedure,
+		}
+	})
 )
 
 // AuthServiceClient is a client for the auth.v1.AuthService service.
 type AuthServiceClient interface {
 	CredentialSignIn(context.Context, *v1.CredentialSignInRequest) (*v1.CredentialSignInResponse, error)
 	CredentialSignUp(context.Context, *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error)
+	RefreshToken(context.Context, *v1.RefreshTokenRequest) (*v1.RefreshTokenResponse, error)
 }
 
 // NewAuthServiceClient constructs a client for the auth.v1.AuthService service. Multiple service
@@ -65,6 +75,7 @@ func NewAuthServiceClient(client *connect.Client) AuthServiceClient {
 type AuthServiceHandler interface {
 	CredentialSignIn(context.Context, *v1.CredentialSignInRequest) (*v1.CredentialSignInResponse, error)
 	CredentialSignUp(context.Context, *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error)
+	RefreshToken(context.Context, *v1.RefreshTokenRequest) (*v1.RefreshTokenResponse, error)
 }
 
 // RegisterAuthServiceHandler registers svc as the auth.v1.AuthService implementation on server.
@@ -73,6 +84,7 @@ func RegisterAuthServiceHandler(server *connect.Server, svc AuthServiceHandler) 
 	server.Register(
 		connect.Method{Spec: authServiceCredentialSignInSpec(), Handler: adapter.credentialSignIn},
 		connect.Method{Spec: authServiceCredentialSignUpSpec(), Handler: adapter.credentialSignUp},
+		connect.Method{Spec: authServiceRefreshTokenSpec(), Handler: adapter.refreshToken},
 	)
 }
 
@@ -85,6 +97,10 @@ func (UnimplementedAuthServiceHandler) CredentialSignIn(context.Context, *v1.Cre
 
 func (UnimplementedAuthServiceHandler) CredentialSignUp(context.Context, *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "auth.v1.AuthService.CredentialSignUp is not implemented")
+}
+
+func (UnimplementedAuthServiceHandler) RefreshToken(context.Context, *v1.RefreshTokenRequest) (*v1.RefreshTokenResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "auth.v1.AuthService.RefreshToken is not implemented")
 }
 
 type authServiceClient struct {
@@ -102,6 +118,14 @@ func (c *authServiceClient) CredentialSignIn(ctx context.Context, req *v1.Creden
 func (c *authServiceClient) CredentialSignUp(ctx context.Context, req *v1.CredentialSignUpRequest) (*v1.CredentialSignUpResponse, error) {
 	var res v1.CredentialSignUpResponse
 	if err := c.client.CallUnary(ctx, authServiceCredentialSignUpSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *authServiceClient) RefreshToken(ctx context.Context, req *v1.RefreshTokenRequest) (*v1.RefreshTokenResponse, error) {
+	var res v1.RefreshTokenResponse
+	if err := c.client.CallUnary(ctx, authServiceRefreshTokenSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -127,6 +151,18 @@ func (h authServiceHandler) credentialSignUp(ctx context.Context, _ connect.Spec
 		return err
 	}
 	res, err := h.svc.CredentialSignUp(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h authServiceHandler) refreshToken(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.RefreshTokenRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.RefreshToken(ctx, &req)
 	if err != nil {
 		return err
 	}
